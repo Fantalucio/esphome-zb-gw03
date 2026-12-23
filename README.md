@@ -23,7 +23,7 @@ ZB-GW03 Zigbee to LAN bridge/gateway based on Espressif ESP32 and a Silicon Labs
 
 ## Requirements
 
-* [ESPHome 2024.6.0](https://github.com/esphome/esphome/releases)
+* [ESPHome 2025.7.0](https://github.com/esphome/esphome/releases)
 
 ## Quick start guides
 
@@ -43,7 +43,6 @@ None.
 * https://github.com/arendst/Tasmota/tree/development/tools/fw_SonoffZigbeeBridge_ezsp
 * https://github.com/xsp1989/zigbeeFirmware
 * https://github.com/tube0013/tube_gateways
-* https://github.com/oxan/esphome-stream-server
 * https://github.com/thegroove/esphome-serial-server
 * https://github.com/thegroove/esphome-zbbridge
 * https://github.com/thegroove/esphome-zeroconf

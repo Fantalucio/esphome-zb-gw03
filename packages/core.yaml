@@ -16,11 +16,12 @@ substitutions:
 
 esphome:
   name: ${name}
+  friendly_name: ${name}
   comment: ${device_description}
-  min_version: 2024.6.0
+  min_version: 2026.10.0
   project:
     name: "syssi.esphome-zb-gw03"
-    version: 2.1.0
+    version: 2.4.0
   on_boot:
     priority: 600
     then:
@@ -31,9 +32,6 @@ esp32:
   board: esp-wrover-kit
   framework:
     type: esp-idf
-
-external_components:
-  - source: github://oxan/esphome-stream-server@master
 
 ota:
   platform: esphome
@@ -52,17 +50,18 @@ uart:
   tx_pin: GPIO2
   baud_rate: 115200
 
-stream_server:
-  uart_id: uart_zigbee
-  port: 6638
+uart_tcp:
+  - uart_id: uart_zigbee
+    role: server
+    port: 6638
 
 switch:
   - platform: restart
-    name: "${name} Restart"
+    name: "Restart"
 
   - platform: template
     id: zigbee_reset
-    name: "${name} Zigbee Reset"
+    name: "Zigbee Reset"
     turn_on_action:
       - switch.turn_on: zigbee_rst
       - delay: 10ms
@@ -72,7 +71,7 @@ switch:
   - platform: gpio
     id: zigbee_rst
     pin: GPIO13
-    name: "${name} Zigbee nRST"
+    name: "Zigbee nRST"
     inverted: true
     internal: true
     restore_mode: ALWAYS_OFF
@@ -81,6 +80,6 @@ switch:
   - platform: gpio
     id: download_mode
     pin: GPIO12
-    name: "${name} Zigbee Download Mode"
+    name: "Zigbee Download Mode"
     inverted: true
     restore_mode: ALWAYS_OFF
